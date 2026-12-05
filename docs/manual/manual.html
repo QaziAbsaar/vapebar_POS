@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vapebar User Manual</title>
+<style>
+  @font-face { font-family: 'Unbounded'; src: url('unbounded.woff2') format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'Archivo'; src: url('archivo.woff2') format('woff2'); font-weight: 400 700; }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --plum: #1E1427; --smoke: #2A1D38; --saffron: #F2A93B; --ink: #241a2e; --soft: #5d5068; --line: #e6dcd0; --cream: #fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Archivo', sans-serif; font-size: 11.5pt; line-height: 1.55; color: var(--ink); }
+  h1, h2, h3 { font-family: 'Unbounded', sans-serif; color: var(--plum); line-height: 1.2; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--saffron); break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 7mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  section { break-before: page; }
+  ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.5mm; }
+  b { color: var(--plum); }
+  .key { display: inline-block; padding: 0 2mm; border: 1px solid #bba; border-bottom-width: 2px; border-radius: 3px; font-size: 10pt; background: #fff; }
+  .btn { display: inline-block; padding: 0 2.2mm; border-radius: 99px; background: var(--saffron); color: var(--plum); font-weight: 700; font-size: 10.5pt; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 74mm; margin: 0 auto; border-radius: 3mm; border: 1px solid #00000022; }
+  figure.half img { max-height: 58mm; }
+  figcaption { font-size: 9.5pt; color: var(--soft); margin-top: 1.5mm; text-align: center; }
+  .tip { background: var(--cream); border-left: 4px solid var(--saffron); padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0 4mm; break-inside: avoid; }
+  .tip b:first-child { display: block; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; }
+  td, th { text-align: left; padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: 'Unbounded', sans-serif; font-size: 9.5pt; color: var(--soft); font-weight: 500; }
+  td:first-child { width: 38%; font-weight: 600; }
+
+  .cover { height: 263mm; background: var(--plum); color: #EDE6F2; border-radius: 4mm; padding: 22mm 18mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; inset: 0; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23F2A93B' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 18mm 18mm; -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); }
+  .cover > * { position: relative; }
+  .cover img { width: 30mm; height: 30mm; }
+  .cover h1 { color: #fff; font-size: 44pt; margin: 8mm 0 3mm; }
+  .cover .sub { font-size: 16pt; color: var(--saffron); font-family: 'Unbounded', sans-serif; }
+  .cover .foot { font-size: 11pt; color: #b9adc4; }
+
+  .toc { list-style: none; padding: 0; counter-reset: c; }
+  .toc li { display: flex; gap: 4mm; padding: 2.4mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+  .toc li::before { counter-increment: c; content: counter(c); font-family: 'Unbounded', sans-serif; color: var(--saffron); width: 7mm; }
+  .toc span { color: var(--soft); margin-left: auto; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <img src="../../build/icon.svg" alt="">
+    <h1>Vapebar</h1>
+    <div class="sub">How to use the till</div>
+  </div>
+  <div class="foot">For everyone working at the counter.<br>Selling, adding stock, refunds and closing the day.</div>
+</div>
+
+<section>
+  <h2>What is inside</h2>
+  <ol class="toc">
+    <li>The screen at a glance <span>The four tabs</span></li>
+    <li>How the barcode scanner works <span>Scan anywhere</span></li>
+    <li>Selling an item <span>Till</span></li>
+    <li>Refills <span>2.5ml, 3ml, 5ml</span></li>
+    <li>Taking payment <span>Cash or Online, discount</span></li>
+    <li>Adding a new item <span>Stock</span></li>
+    <li>When a delivery arrives <span>Add stock</span></li>
+    <li>Changing a price or removing an item <span>Stock</span></li>
+    <li>Returns and refunds <span>Sales &amp; returns</span></li>
+    <li>Closing the day <span>Count the cash drawer</span></li>
+    <li>Sales report <span>Excel or PDF</span></li>
+    <li>Printer and backup <span>Settings</span></li>
+    <li>Quick answers <span>When something looks wrong</span></li>
+  </ol>
+
+  <div class="tip"><b>The one thing to remember</b>You never need to click before scanning. Pick up the scanner, scan the box, and the app does the rest.</div>
+</section>
+
+<section>
+  <h2>1. The screen at a glance</h2>
+  <p>The app has four tabs along the top. Click a tab to open it.</p>
+  <figure><img src="img/till-empty.jpg"><figcaption>The Till tab, where you sell.</figcaption></figure>
+  <table>
+    <tr><th>Tab</th><th>What it is for</th></tr>
+    <tr><td>Till</td><td>Selling. Scan items, take payment, print the receipt.</td></tr>
+    <tr><td>Sales &amp; returns</td><td>See today's sales, give a refund, and count the cash at the end of the day.</td></tr>
+    <tr><td>Stock</td><td>Add new items, add stock when a delivery arrives, change prices.</td></tr>
+    <tr><td>Settings</td><td>Choose the receipt printer and set up backups.</td></tr>
+    <tr><td>Report (top right)</td><td>Save a list of everything sold between two dates.</td></tr>
+  </table>
+  <p>Messages appear at the bottom of the screen for a few seconds. <b>Green</b> means done. <b>Red</b> means something needs your attention; read it.</p>
+</section>
+
+<section>
+  <h2>2. How the barcode scanner works</h2>
+  <p>The scanner types the barcode number very fast. The app notices this and knows it was a scan, not someone typing. So you can scan <b>at any time, on any tab</b>, without clicking anywhere first.</p>
+  <table>
+    <tr><th>Where you are</th><th>What a scan does</th></tr>
+    <tr><td>Till</td><td>Puts the item on the bill. Scan it again to sell 2.</td></tr>
+    <tr><td>Till, item not in the app yet</td><td>Opens the <b>New item</b> box. Fill it in, press Save, and the item goes on the bill.</td></tr>
+    <tr><td>Stock, item not in the app yet</td><td>Opens the <b>New item</b> box to add it.</td></tr>
+    <tr><td>Stock, item already in the app</td><td>Asks <b>How many arrived?</b> so you can add the delivery.</td></tr>
+    <tr><td>New item box is open</td><td>Fills in the Barcode box for you.</td></tr>
+  </table>
+  <div class="tip"><b>Scan did nothing?</b>Make sure the scanner is plugged in and beeps. Then scan again. If the app shows a red message, read it: it tells you what happened.</div>
+</section>
+
+<section>
+  <h2>3. Selling an item</h2>
+  <ol>
+    <li>Open the <b>Till</b> tab.</li>
+    <li>Scan each item. It appears on the <b>Bill</b> on the right with its picture and price.</li>
+    <li>Selling two of the same? Scan it twice, or press <b>+</b> on the bill line.</li>
+    <li>Wrong item? Press <b>−</b> to sell one less, or the bin icon to take it off the bill.</li>
+  </ol>
+  <figure><img src="img/till-bill.jpg"><figcaption>Two disposables, a pod and a 3ml refill on the bill.</figcaption></figure>
+
+  <h3>Item has no barcode, or the label will not scan</h3>
+  <p>Type part of its name in the box at the top, for example <b>xros</b>. Matching items appear. Click one to put it on the bill.</p>
+  <figure><img src="img/search.jpg"><figcaption>Typing "xros" finds the device and its pods, with how many are left.</figcaption></figure>
+  <p>An item that is greyed out cannot be sold: it is out of stock, or it has no price yet.</p>
+</section>
+
+<section>
+  <h2>4. Refills</h2>
+  <p>Refilling a customer's pod from the shop's bottle is sold by size only. The flavour is not recorded.</p>
+  <ol>
+    <li>On the <b>Till</b>, find the <b>Refill</b> box.</li>
+    <li>Click the size: <b>2.5ml</b>, <b>3ml</b> or <b>5ml</b>. It goes on the bill.</li>
+    <li>Two refills? Click the size again.</li>
+  </ol>
+  <p>Refills have no stock count, so they never run out in the app.</p>
+  <div class="tip"><b>A refill button says "No price set"</b>Its price has not been set yet. See <b>Changing a price</b> in part 8 to set it once.</div>
+</section>
+
+<section>
+  <h2>5. Taking payment</h2>
+  <figure><img src="img/till-pay.jpg"><figcaption>Rs 200 discount, customer pays Rs 10,000 cash, change is Rs 2,000.</figcaption></figure>
+  <ol>
+    <li><b>Discount</b> (only if the customer gets one): click <b>+ Discount</b> and type the amount in rupees.</li>
+    <li>Choose how the customer pays:
+      <ul>
+        <li><b>Cash</b>: notes and coins.</li>
+        <li><b>Online</b>: card, bank transfer, JazzCash or Easypaisa.</li>
+      </ul>
+    </li>
+    <li>For cash, type the amount the customer handed you in <b>Cash received</b>. The app shows the <b>Change</b> to give back.</li>
+    <li>Press the big <span class="btn">Charge</span> button, or the <span class="key">F12</span> key.</li>
+  </ol>
+  <p>The sale is saved and the receipt prints. The bill empties, ready for the next customer.</p>
+  <div class="tip"><b>Receipt did not print?</b>The sale is still saved. Press <b>Reprint receipt</b> under the search box, or the <b>Reprint</b> button in the red message. Check the printer has paper and is switched on.</div>
+</section>
+
+<section>
+  <h2>6. Adding a new item</h2>
+  <p>Do this once for each new product. After that, it sells with one scan.</p>
+  <ol>
+    <li>Open the <b>Stock</b> tab.</li>
+    <li>Scan the box. The <b>New item</b> box opens with the barcode already filled in.</li>
+    <li>Pick the <b>Type</b>: Disposable, Device, Pod, Coil, E-liquid or Other.</li>
+    <li>Type the <b>Name</b> as you want it on the receipt, for example <i>Super Cool 6000 Mango Ice</i>.</li>
+    <li>Type the selling <b>Price</b> in rupees.</li>
+    <li>Type <b>How many you have</b> on the shelf.</li>
+    <li>Pick or type the <b>Brand</b> (you can leave it empty).</li>
+    <li>Press <span class="btn">Save</span>.</li>
+  </ol>
+  <figure><img src="img/new-item.jpg"><figcaption>Adding 12 Tokyo Super Cool 6000 Mango Ice at Rs 3,500.</figcaption></figure>
+  <div class="tip"><b>Adding many of one kind?</b>The box remembers the Type you picked last. When unpacking 20 different coils, pick <b>Coil</b> once, then for each one just scan, type name and price, and Save.</div>
+  <p><b>No barcode on the item?</b> Press <b>Item without barcode</b> at the top right of the Stock tab and fill in the same box. You will find it on the Till by typing its name.</p>
+  <p><b>Brand list:</b> brands for the Type you picked show first, for example Vaporesso and Voopoo for devices. A brand that is not in the list is added the first time you type it.</p>
+</section>
+
+<section>
+  <h2>7. When a delivery arrives</h2>
+  <p>For items that are already in the app:</p>
+  <ol>
+    <li>Open the <b>Stock</b> tab.</li>
+    <li>Scan one box. The app asks <b>How many arrived?</b></li>
+    <li>Type the number, for example <b>10</b>. Or scan each box one by one: every scan of the same box adds 1.</li>
+    <li>Press <span class="btn">Add to stock</span>.</li>
+  </ol>
+  <figure class="half"><img src="img/receive.jpg"><figcaption>A delivery of OXBAR Cube 7000 Blueberry. 8 are in stock now.</figcaption></figure>
+  <p>You can also press <b>Add stock</b> on the item's line in the list.</p>
+
+  <h3>Reading the stock list</h3>
+  <figure class="half"><img src="img/stock.jpg"><figcaption>The Stock tab. The buttons above the list show one type at a time.</figcaption></figure>
+  <ul>
+    <li><b>In stock</b> lowers by itself every time an item is sold, and goes up again if it is returned.</li>
+    <li>A line with a <b>reddish background</b> has 2 or fewer left. Time to reorder.</li>
+    <li><b style="color:#d9435f">Set price</b> in red means the item has no price yet and cannot be sold.</li>
+    <li>Use <b>Find an item</b> to search the list, or the type buttons (Disposable, Device, Pod…) to see one kind.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. Changing a price or removing an item</h2>
+  <h3>Change a price, name or stock count</h3>
+  <ol>
+    <li>On the <b>Stock</b> tab, press <b>Edit</b> on the item's line.</li>
+    <li>Change what you need. To fix a wrong count after checking the shelf, change <b>In stock</b>.</li>
+    <li>Press <span class="btn">Save</span>.</li>
+  </ol>
+  <figure class="half"><img src="img/edit-refill.jpg"><figcaption>Setting the 3ml refill price to Rs 300.</figcaption></figure>
+  <p>New prices are used for the next sale. Old receipts keep the price they were sold at.</p>
+
+  <h3>Set the refill prices (do this once)</h3>
+  <p>Press <b>Edit</b> on <b>Refill 2.5ml</b>, type the price, press Save. Do the same for 3ml and 5ml.</p>
+
+  <h3>Remove an item you no longer sell</h3>
+  <p>Press the bin icon on its line. The button turns red and says <b>Sure?</b>. Press it again to remove. Past sales of that item stay in the records.</p>
+</section>
+
+<section>
+  <h2>9. Returns and refunds</h2>
+  <ol>
+    <li>Open the <b>Sales &amp; returns</b> tab.</li>
+    <li>Find the sale: click it in the list, or type the receipt number in <b>Receipt #</b> and press <b>Open</b>. For a sale from another day, change the <b>Day</b> first.</li>
+    <li>Next to each item, type how many are coming back in <b>Return</b>. Or press <b>Return all</b>.</li>
+    <li>Type a reason if you like, for example <i>faulty</i>.</li>
+    <li>Press the red <b>Refund</b> button. It shows exactly how much to give back.</li>
+  </ol>
+  <figure><img src="img/return.jpg"><figcaption>Returning 1 of the 2 Tokyo disposables from receipt #1.</figcaption></figure>
+  <ul>
+    <li>The money goes back the same way it was paid: cash for a cash sale, online for an online sale.</li>
+    <li>If the sale had a discount, the refund is reduced fairly, so you never give back more than the customer paid.</li>
+    <li>Returned items are put back into stock automatically.</li>
+    <li>A refund slip prints for the customer.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>10. Closing the day</h2>
+  <p>At the end of the day, check that the cash in the drawer is right.</p>
+  <ol>
+    <li>Open the <b>Sales &amp; returns</b> tab. The <b>Day close</b> box is on the right.</li>
+    <li>Look at <b>Cash in drawer</b>. This is the cash that today's sales should have left in the drawer, after cash refunds.</li>
+    <li>Count the cash in the drawer. <b>Take away the opening float</b> (the change you started the day with).</li>
+    <li>Type the amount in <b>Cash counted</b>.</li>
+    <li>The app says <b>Drawer matches</b>, <b>Over by</b> or <b>Short by</b> and the amount.</li>
+    <li>Press <b>Print</b> to print the day close slip for your records.</li>
+  </ol>
+  <figure class="half"><img src="img/dayclose.jpg"><figcaption>Rs 8,000 counted, the drawer matches.</figcaption></figure>
+  <p><b>Online</b> shows how much came in by card, bank or wallet. Check it against your bank or JazzCash/Easypaisa app.</p>
+</section>
+
+<section>
+  <h2>11. Sales report</h2>
+  <ol>
+    <li>Press <b>Report</b> at the top right. A small window opens.</li>
+    <li>Choose the <b>From</b> and <b>To</b> dates.</li>
+    <li>Press <b>Save as Excel</b> or <b>Save as PDF</b>.</li>
+  </ol>
+  <p>The file is saved on the computer's <b>Desktop</b>. It lists every item sold in those days. Returned items show as minus.</p>
+  <figure><img src="img/report.jpg"><figcaption>The report window.</figcaption></figure>
+</section>
+
+<section>
+  <h2>12. Printer and backup</h2>
+  <figure><img src="img/settings.jpg"><figcaption>The Settings tab.</figcaption></figure>
+  <h3>Receipt printer</h3>
+  <ol>
+    <li>Open <b>Settings</b>.</li>
+    <li>Under <b>Receipt printer</b>, choose the 80mm receipt printer from the list.</li>
+    <li>Press <b>Test print</b>. A short slip should come out.</li>
+  </ol>
+  <h3>Backup (keeps your records safe)</h3>
+  <p>If the computer breaks, a backup lets you bring all items and sales to a new computer. Set it up once:</p>
+  <ol>
+    <li>Plug in a USB drive.</li>
+    <li>Press <b>Choose backup folder</b> and pick the USB drive.</li>
+    <li>Type a <b>backup password</b> twice and press Save. <b>Write the password on paper and keep it at home.</b> Without it, the backup cannot be opened, and it cannot be recovered.</li>
+  </ol>
+  <p>After that, the app makes a backup by itself about once a day while it is open. Press <b>Back up now</b> any time to make one straight away. Keep the USB drive plugged in.</p>
+  <p><b>Moving to a new computer:</b> install Vapebar, open <b>Settings</b>, press <b>Restore from backup</b>, pick the backup file and type the password.</p>
+</section>
+
+<section>
+  <h2>13. Quick answers</h2>
+  <table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>Scanning does nothing</td><td>Check the scanner is plugged in and beeps. Scan again, holding it steady.</td></tr>
+    <tr><td>"No more stock of …"</td><td>The app thinks there are none left. If there are some on the shelf, go to Stock, press Edit and correct <b>In stock</b>.</td></tr>
+    <tr><td>Item is greyed out on the Till</td><td>It is out of stock or has no price. Fix it on the Stock tab.</td></tr>
+    <tr><td>"Another item already has this barcode"</td><td>That box is already in the app. Search for it on the Stock tab instead of adding it again.</td></tr>
+    <tr><td>Receipt did not print</td><td>The sale is saved. Check paper and power, then press <b>Reprint</b>. Still nothing? Settings, then Test print.</td></tr>
+    <tr><td>Wrong item charged</td><td>Do a refund for it (part 9), then sell the right item.</td></tr>
+    <tr><td>Wrong price on the bill</td><td>Take the item off the bill with the bin icon. Fix the price on the Stock tab, then scan it again.</td></tr>
+    <tr><td>Backup message is red</td><td>Plug the USB drive back in, then press <b>Back up now</b>.</td></tr>
+  </table>
+  <h3>Keyboard shortcuts</h3>
+  <table>
+    <tr><td><span class="key">F12</span></td><td>Charge the bill</td></tr>
+    <tr><td><span class="key">F2</span></td><td>Jump to the search box on the Till</td></tr>
+    <tr><td><span class="key">Esc</span></td><td>Close a box without saving</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
