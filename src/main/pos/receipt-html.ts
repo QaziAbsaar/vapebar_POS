@@ -1,5 +1,5 @@
 import { formatCents } from '../../shared/currency'
-import { DEVELOPER, SHOP } from '../../shared/shop'
+import { SHOP } from '../../shared/shop'
 import { lineTotalCents } from '../../shared/totals'
 import type { DayClose, PaymentMethod, Sale, SaleReturn } from '../../shared/types'
 import { escapeHtml } from '../reports/report-html'
@@ -15,9 +15,9 @@ import { escapeHtml } from '../reports/report-html'
 const STYLES = `
   @page { size: 80mm auto; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; width: 72mm; padding: 2mm 0 6mm; font: 11px/1.35 "Courier New", monospace; color: #000; }
+  /* 72mm of print centred on the 80mm roll: 4mm clear on each side. */
+  body { margin: 0 auto; width: 72mm; padding: 2mm 0 6mm; font: 11px/1.35 "Courier New", monospace; color: #000; }
   .c { text-align: center; }
-  .dev { font-size: 9px; margin-top: 6px; }
   .b { font-weight: bold; }
   .shop { font-size: 16px; font-weight: bold; letter-spacing: 1px; }
   hr { border: 0; border-top: 1px dashed #000; margin: 4px 0; }
@@ -66,7 +66,6 @@ export function buildReceiptHtml(sale: Sale, tendered: number | null = null): st
     </table>
     <hr>
     <div class="c">${escapeHtml(SHOP.footer)}</div>
-    <div class="c dev">Software by ${escapeHtml(DEVELOPER)}</div>
   </body></html>`
 }
 

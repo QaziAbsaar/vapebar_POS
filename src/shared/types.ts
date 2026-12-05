@@ -70,6 +70,9 @@ export interface Product {
 
 export type ProductInput = Omit<Product, 'id' | 'brand' | 'active' | 'created_at'>
 
+/** Receipt printer setting meaning "save receipts as PDF and open them" instead of printing. */
+export const PDF_PRINTER = '__pdf__'
+
 /** Online covers card, bank transfer, JazzCash and Easypaisa. */
 export type PaymentMethod = 'cash' | 'online'
 

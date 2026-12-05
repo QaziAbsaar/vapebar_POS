@@ -136,17 +136,16 @@ export function registerIpcHandlers(ctx: IpcContext): void {
    * Prints on the chosen receipt printer. A failed print comes back as a value: the
    * sale or refund is already saved, so the screen offers "reprint" instead.
    */
-  async function print(html: () => string): Promise<ExportResult> {
+  async function print(fileName: string, html: () => string): Promise<ExportResult> {
     try {
-      await printReceipt(html(), readSettings(ctx.settingsPath).receiptPrinter)
-      return { path: '' }
+      return { path: await printReceipt(html(), readSettings(ctx.settingsPath).receiptPrinter, fileName) }
     } catch (error) {
       return { error: error instanceof Error ? error.message : String(error) }
     }
   }
 
   ipcMain.handle('receipt:print', (_e, id: unknown, tendered: unknown) =>
-    print(() => {
+    print(`receipt-${Number(id)}`, () => {
       const sale = ctx.store.getSale(assertId(id))
       if (!sale) throw new Error('That sale could not be found.')
       const cash = typeof tendered === 'number' && Number.isInteger(tendered) ? tendered : null
@@ -154,17 +153,17 @@ export function registerIpcHandlers(ctx: IpcContext): void {
     })
   )
   ipcMain.handle('refund:print', (_e, id: unknown) =>
-    print(() => {
+    print(`refund-${Number(id)}`, () => {
       const ret = ctx.store.getReturn(assertId(id))
       if (!ret) throw new Error('That refund could not be found.')
       return buildRefundHtml(ret)
     })
   )
   ipcMain.handle('day-close:print', (_e, date: unknown) =>
-    print(() => buildDayCloseHtml(ctx.store.dayClose(assertDate(date))))
+    print(`day-close-${String(date)}`, () => buildDayCloseHtml(ctx.store.dayClose(assertDate(date))))
   )
   ipcMain.handle('printer:test', () =>
-    print(() =>
+    print('test-receipt', () =>
       buildReceiptHtml({
         id: 0, sale_date: '', created_at: 'Test print', subtotal: 0, discount: 0, total: 0,
         payment: 'cash', note: null, refunded: 0,

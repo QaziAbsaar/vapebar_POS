@@ -8,5 +8,5 @@ export const SHOP = {
   footer: 'Thank you! No refund on opened disposables.'
 }
 
-/** Who built the app. Shown under Settings and in small print at the foot of each receipt. */
+/** Who built the app. Shown under Settings. */
 export const DEVELOPER = 'Qazi Absaar'
