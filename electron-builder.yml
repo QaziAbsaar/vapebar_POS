@@ -10,7 +10,7 @@ directories:
 publish:
   provider: github
   owner: QaziAbsaar
-  repo: vapebar
+  repo: vapebar_POS
 
 files:
   - out/**/*
