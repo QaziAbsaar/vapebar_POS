@@ -1,0 +1,32 @@
+# Builds the Windows installer and attaches it to a GitHub Release.
+#
+#   git tag v1.0.0 && git push --tags
+#
+# Runs on Windows because the encrypted SQLite module is native code and must be
+# compiled for the platform it ships on. The tag sets the version, so package.json
+# never has to be bumped by hand.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm version ${{ github.ref_name }} --no-git-tag-version --allow-same-version
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:win -- --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

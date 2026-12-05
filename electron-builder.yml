@@ -11,6 +11,8 @@ publish:
   provider: github
   owner: QaziAbsaar
   repo: vapebar_POS
+  # Publish straight away; the default leaves the release as a hidden draft.
+  releaseType: release
 
 files:
   - out/**/*
