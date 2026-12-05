@@ -1,0 +1,58 @@
+appId: com.vapebar.pos
+productName: Vapebar
+directories:
+  buildResources: build
+  output: dist
+
+# Where `--publish` sends the installers. Spelled out rather than left to
+# inference, because electron-builder otherwise tries to read the repository out
+# of package.json, which has no `repository` field.
+publish:
+  provider: github
+  owner: QaziAbsaar
+  repo: vapebar
+
+files:
+  - out/**/*
+  - package.json
+
+# better-sqlite3-multiple-ciphers is a native module: it must stay unpacked so
+# its .node binary can be dlopen'd at runtime instead of being read out of the
+# asar archive. The pattern names the package explicitly rather than relying on
+# asar's `smartUnpack` default, which would unpack any package holding a .node.
+asarUnpack:
+  - '**/node_modules/better-sqlite3-multiple-ciphers/**'
+
+linux:
+  target:
+    - AppImage
+  category: Office
+  synopsis: Offline point-of-sale for a vape shop
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  # One-click and per-user: the installer asks the person nothing at all. No
+  # wizard pages, no folder to choose, no administrator prompt — it unpacks into
+  # %LOCALAPPDATA%\Programs\Vapebar and launches the app.
+  #
+  # `perMachine: false` is what removes the elevation request. The NSIS template
+  # sets `RequestExecutionLevel admin` only when INSTALL_MODE_PER_ALL_USERS is
+  # defined (installer.nsi:13), and electron-builder defines that only for a
+  # per-machine install (NsisTarget.js:412). Setting it to true would bring the
+  # UAC prompt back on every install.
+  #
+  # allowToChangeInstallationDirectory is deliberately absent: electron-builder
+  # rejects it outright for a one-click installer, since there are no pages on
+  # which to ask.
+  oneClick: true
+  perMachine: false
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.finance
