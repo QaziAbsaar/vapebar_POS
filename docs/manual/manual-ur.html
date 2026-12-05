@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<title>Vapebar Manual (Roman Urdu)</title>
+<style>
+  @font-face { font-family: 'Unbounded'; src: url('unbounded.woff2') format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'Archivo'; src: url('archivo.woff2') format('woff2'); font-weight: 400 700; }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --plum: #1E1427; --smoke: #2A1D38; --saffron: #F2A93B; --ink: #241a2e; --soft: #5d5068; --line: #e6dcd0; --cream: #fbf6ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Archivo', sans-serif; font-size: 11.5pt; line-height: 1.55; color: var(--ink); }
+  h1, h2, h3 { font-family: 'Unbounded', sans-serif; color: var(--plum); line-height: 1.2; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--saffron); break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 7mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  section { break-before: page; }
+  ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.5mm; }
+  b { color: var(--plum); }
+  .key { display: inline-block; padding: 0 2mm; border: 1px solid #bba; border-bottom-width: 2px; border-radius: 3px; font-size: 10pt; background: #fff; }
+  .btn { display: inline-block; padding: 0 2.2mm; border-radius: 99px; background: var(--saffron); color: var(--plum); font-weight: 700; font-size: 10.5pt; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { display: block; max-width: 100%; max-height: 74mm; margin: 0 auto; border-radius: 3mm; border: 1px solid #00000022; }
+  figure.half img { max-height: 58mm; }
+  figcaption { font-size: 9.5pt; color: var(--soft); margin-top: 1.5mm; text-align: center; }
+  .tip { background: var(--cream); border-left: 4px solid var(--saffron); padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0 4mm; break-inside: avoid; }
+  .tip b:first-child { display: block; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; }
+  td, th { text-align: left; padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: 'Unbounded', sans-serif; font-size: 9.5pt; color: var(--soft); font-weight: 500; }
+  td:first-child { width: 38%; font-weight: 600; }
+
+  .cover { height: 263mm; background: var(--plum); color: #EDE6F2; border-radius: 4mm; padding: 22mm 18mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; inset: 0; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23F2A93B' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 18mm 18mm; -webkit-mask-image: linear-gradient(180deg, #000, transparent 55%); }
+  .cover > * { position: relative; }
+  .cover img { width: 30mm; height: 30mm; }
+  .cover h1 { color: #fff; font-size: 44pt; margin: 8mm 0 3mm; }
+  .cover .sub { font-size: 16pt; color: var(--saffron); font-family: 'Unbounded', sans-serif; }
+  .cover .foot { font-size: 11pt; color: #b9adc4; }
+
+  .toc { list-style: none; padding: 0; counter-reset: c; }
+  .toc li { display: flex; gap: 4mm; padding: 2.4mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+  .toc li::before { counter-increment: c; content: counter(c); font-family: 'Unbounded', sans-serif; color: var(--saffron); width: 7mm; }
+  .toc span { color: var(--soft); margin-left: auto; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <img src="../../build/icon.svg" alt="">
+    <h1>Vapebar</h1>
+    <div class="sub">Till kaise chalayen</div>
+  </div>
+  <div class="foot">Counter par kaam karne walon ke liye.<br>Bechna, stock daalna, refund aur din band karna.</div>
+</div>
+
+<section>
+  <h2>Is manual mein kya hai</h2>
+  <ol class="toc">
+    <li>Screen ek nazar mein <span>Chaar tabs</span></li>
+    <li>Barcode scanner kaise kaam karta hai <span>Kahin bhi scan karein</span></li>
+    <li>Item bechna <span>Till</span></li>
+    <li>Refill <span>2.5ml, 3ml, 5ml</span></li>
+    <li>Payment lena <span>Cash ya Online, discount</span></li>
+    <li>Naya item daalna <span>Stock</span></li>
+    <li>Jab naya maal aaye <span>Add stock</span></li>
+    <li>Price badalna ya item hatana <span>Stock</span></li>
+    <li>Wapsi aur refund <span>Sales &amp; returns</span></li>
+    <li>Din band karna <span>Galla ginna</span></li>
+    <li>Sales report <span>Excel ya PDF</span></li>
+    <li>Printer aur backup <span>Settings</span></li>
+    <li>Aam masle <span>Jab kuch ghalat lage</span></li>
+  </ol>
+
+  <div class="tip"><b>Sab se zaroori baat</b>Scan karne se pehle kahin click karne ki zaroorat nahin. Scanner uthayen, dabba scan karein, baqi kaam app khud karti hai.</div>
+  <p>Note: app ke buttons English mein hain. Is manual mein button ke naam waise hi likhe hain jaise screen par nazar aate hain, jaise <b>Charge</b> ya <b>Save</b>.</p>
+</section>
+
+<section>
+  <h2>1. Screen ek nazar mein</h2>
+  <p>App ke upar chaar tabs hain. Kisi tab ko kholne ke liye us par click karein.</p>
+  <figure><img src="img/till-empty.jpg"><figcaption>Till tab, jahan se saman bechte hain.</figcaption></figure>
+  <table>
+    <tr><th>Tab</th><th>Kis kaam ka hai</th></tr>
+    <tr><td>Till</td><td>Bechna. Item scan karein, payment lein, receipt print karein.</td></tr>
+    <tr><td>Sales &amp; returns</td><td>Aaj ki sales dekhein, refund dein, aur din ke akhir mein galla ginein.</td></tr>
+    <tr><td>Stock</td><td>Naye item daalein, naya maal aaye to stock barhayen, price badlein.</td></tr>
+    <tr><td>Settings</td><td>Receipt printer chunein aur backup set karein.</td></tr>
+    <tr><td>Report (upar daayen)</td><td>Do tareekhon ke beech jo kuch bika, uski list save karein.</td></tr>
+  </table>
+  <p>Screen ke neeche kuch second ke liye message aata hai. <b>Hara (green)</b> matlab kaam ho gaya. <b>Laal (red)</b> matlab dhyan dein; message parh lein.</p>
+</section>
+
+<section>
+  <h2>2. Barcode scanner kaise kaam karta hai</h2>
+  <p>Scanner barcode ka number bohat tezi se type karta hai. App samajh jaati hai ke yeh scan hai, koi haath se type nahin kar raha. Is liye aap <b>kisi bhi waqt, kisi bhi tab par</b> scan kar sakte hain, pehle kahin click kiye baghair.</p>
+  <table>
+    <tr><th>Aap kahan hain</th><th>Scan karne se kya hota hai</th></tr>
+    <tr><td>Till</td><td>Item bill par aa jata hai. Do bechne hain to dobara scan karein.</td></tr>
+    <tr><td>Till, item abhi app mein nahin</td><td><b>New item</b> box khulta hai. Bhar kar Save dabayen, item bill par aa jayega.</td></tr>
+    <tr><td>Stock, item abhi app mein nahin</td><td><b>New item</b> box khulta hai taake aap item daal sakein.</td></tr>
+    <tr><td>Stock, item pehle se app mein hai</td><td>Poochta hai <b>How many arrived?</b> (kitne aaye?) taake naya maal jor sakein.</td></tr>
+    <tr><td>New item box khula ho</td><td>Barcode wala khana khud bhar jata hai.</td></tr>
+  </table>
+  <div class="tip"><b>Scan se kuch nahin hua?</b>Dekhein scanner laga hua hai aur beep karta hai. Phir dobara scan karein. Agar laal message aaye to parhein: woh batata hai ke kya hua.</div>
+</section>
+
+<section>
+  <h2>3. Item bechna</h2>
+  <ol>
+    <li><b>Till</b> tab kholein.</li>
+    <li>Har item scan karein. Woh daayen taraf <b>Bill</b> par apni tasveer aur price ke saath aa jata hai.</li>
+    <li>Ek hi cheez do bechni hai? Do baar scan karein, ya bill ki line par <b>+</b> dabayen.</li>
+    <li>Ghalat item aa gaya? Ek kam karne ke liye <b>−</b> dabayen, ya bill se hatane ke liye kooray-daan (bin) ka nishan dabayen.</li>
+  </ol>
+  <figure><img src="img/till-bill.jpg"><figcaption>Bill par do disposable, ek pod aur ek 3ml refill.</figcaption></figure>
+
+  <h3>Item par barcode nahin, ya label scan nahin ho raha</h3>
+  <p>Upar wale box mein naam ka kuch hissa likhein, maslan <b>xros</b>. Milte julte item nazar aayenge. Kisi ek par click karein, woh bill par aa jayega.</p>
+  <figure><img src="img/search.jpg"><figcaption>"xros" likhne se device aur uske pods aa gaye, saath mein kitne baqi hain.</figcaption></figure>
+  <p>Jo item halka (grey) nazar aaye woh bech nahin sakte: ya to stock khatam hai, ya uski price abhi nahin daali gayi.</p>
+</section>
+
+<section>
+  <h2>4. Refill</h2>
+  <p>Customer ka pod dukaan ki bottle se bharna sirf size ke hisaab se bikta hai. Flavour likha nahin jata.</p>
+  <ol>
+    <li><b>Till</b> par <b>Refill</b> wala box dekhein.</li>
+    <li>Size par click karein: <b>2.5ml</b>, <b>3ml</b> ya <b>5ml</b>. Woh bill par aa jayega.</li>
+    <li>Do refill? Wohi size dobara dabayen.</li>
+  </ol>
+  <p>Refill ka stock nahin gina jata, is liye app mein yeh kabhi khatam nahin hota.</p>
+  <div class="tip"><b>Refill button par "No price set" likha hai</b>Iski price abhi nahin daali gayi. Hissa 8 mein <b>Price badalna</b> dekh kar ek baar price daal dein.</div>
+</section>
+
+<section>
+  <h2>5. Payment lena</h2>
+  <figure><img src="img/till-pay.jpg"><figcaption>Rs 200 discount, customer ne Rs 10,000 cash diye, Rs 2,000 wapas dene hain.</figcaption></figure>
+  <ol>
+    <li><b>Discount</b> (sirf agar customer ko dena ho): <b>+ Discount</b> par click karein aur rupay mein raqam likhein.</li>
+    <li>Customer kaise de raha hai, chunein:
+      <ul>
+        <li><b>Cash</b>: note aur sikkay.</li>
+        <li><b>Online</b>: card, bank transfer, JazzCash ya Easypaisa.</li>
+      </ul>
+    </li>
+    <li>Cash ho to customer ne jitne paise diye woh <b>Cash received</b> mein likhein. App <b>Change</b> mein bata degi ke kitne wapas karne hain.</li>
+    <li>Bara <span class="btn">Charge</span> button dabayen, ya <span class="key">F12</span> key.</li>
+  </ol>
+  <p>Sale save ho jati hai aur receipt print hoti hai. Bill khali ho jata hai, agle customer ke liye tayyar.</p>
+  <div class="tip"><b>Receipt print nahin hui?</b>Sale phir bhi save hai. Search box ke neeche <b>Reprint receipt</b> dabayen, ya laal message mein <b>Reprint</b>. Dekhein printer mein kaghaz hai aur woh on hai.</div>
+</section>
+
+<section>
+  <h2>6. Naya item daalna</h2>
+  <p>Har naye product ke liye yeh ek baar karein. Uske baad woh ek scan se bikega.</p>
+  <ol>
+    <li><b>Stock</b> tab kholein.</li>
+    <li>Dabba scan karein. <b>New item</b> box khulega, barcode pehle se bhara hoga.</li>
+    <li><b>Type</b> chunein: Disposable, Device, Pod, Coil, E-liquid ya Other.</li>
+    <li><b>Name</b> likhein jaisa receipt par chahiye, maslan <i>Super Cool 6000 Mango Ice</i>.</li>
+    <li>Bechne ki <b>Price</b> rupay mein likhein.</li>
+    <li><b>How many you have</b> mein likhein ke shelf par kitne hain.</li>
+    <li><b>Brand</b> chunein ya likhein (khali bhi chhor sakte hain).</li>
+    <li><span class="btn">Save</span> dabayen.</li>
+  </ol>
+  <figure><img src="img/new-item.jpg"><figcaption>12 Tokyo Super Cool 6000 Mango Ice, Rs 3,500 wale, daale ja rahe hain.</figcaption></figure>
+  <div class="tip"><b>Ek hi qisam ke bohat saare item?</b>Box pichli baar wala Type yaad rakhta hai. 20 mukhtalif coils kholne hain to ek baar <b>Coil</b> chunein, phir har ek ke liye sirf scan, naam aur price, aur Save.</div>
+  <p><b>Item par barcode nahin?</b> Stock tab par upar daayen <b>Item without barcode</b> dabayen aur wohi box bharein. Till par woh naam likhne se milega.</p>
+  <p><b>Brand list:</b> jo Type chuna hai uske brand pehle aate hain, maslan device ke liye Vaporesso aur Voopoo. Jo brand list mein nahin, woh pehli baar likhne par khud jur jata hai.</p>
+</section>
+
+<section>
+  <h2>7. Jab naya maal aaye</h2>
+  <p>Un items ke liye jo pehle se app mein hain:</p>
+  <ol>
+    <li><b>Stock</b> tab kholein.</li>
+    <li>Ek dabba scan karein. App poochegi <b>How many arrived?</b> (kitne aaye?)</li>
+    <li>Ginti likhein, maslan <b>10</b>. Ya har dabba ek ek kar ke scan karein: usi dabbe ka har scan 1 barha deta hai.</li>
+    <li><span class="btn">Add to stock</span> dabayen.</li>
+  </ol>
+  <figure class="half"><img src="img/receive.jpg"><figcaption>OXBAR Cube 7000 Blueberry ka naya maal. Abhi 8 stock mein hain.</figcaption></figure>
+  <p>List mein item ki line par <b>Add stock</b> daba kar bhi kar sakte hain.</p>
+
+  <h3>Stock list kaise parhein</h3>
+  <figure class="half"><img src="img/stock.jpg"><figcaption>Stock tab. List ke upar wale buttons ek waqt mein ek qisam dikhate hain.</figcaption></figure>
+  <ul>
+    <li><b>In stock</b> har sale par khud kam hota hai, aur wapsi par phir barh jata hai.</li>
+    <li>Jis line ka <b>rang halka laal</b> ho, uske 2 ya kam bache hain. Naya order dein.</li>
+    <li>Laal <b style="color:#d9435f">Set price</b> matlab item ki price nahin daali gayi, isay bech nahin sakte.</li>
+    <li><b>Find an item</b> se list mein dhoondein, ya type buttons (Disposable, Device, Pod…) se ek qisam dekhein.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>8. Price badalna ya item hatana</h2>
+  <h3>Price, naam ya stock ginti badalna</h3>
+  <ol>
+    <li><b>Stock</b> tab par item ki line mein <b>Edit</b> dabayen.</li>
+    <li>Jo badalna hai badlein. Shelf gin kar ghalat ginti theek karni ho to <b>In stock</b> badlein.</li>
+    <li><span class="btn">Save</span> dabayen.</li>
+  </ol>
+  <figure class="half"><img src="img/edit-refill.jpg"><figcaption>3ml refill ki price Rs 300 rakhi ja rahi hai.</figcaption></figure>
+  <p>Nayi price agli sale se lagegi. Purani receipts mein wohi price rahegi jis par bika tha.</p>
+
+  <h3>Refill ki price daalein (sirf ek baar)</h3>
+  <p><b>Refill 2.5ml</b> par <b>Edit</b> dabayen, price likhein, Save dabayen. 3ml aur 5ml ke liye bhi yehi karein.</p>
+
+  <h3>Jo item ab nahin bechte, usay hatayen</h3>
+  <p>Line par kooray-daan (bin) ka nishan dabayen. Button laal ho kar <b>Sure?</b> likhega. Hatane ke liye dobara dabayen. Us item ki purani sales record mein rehti hain.</p>
+</section>
+
+<section>
+  <h2>9. Wapsi aur refund</h2>
+  <ol>
+    <li><b>Sales &amp; returns</b> tab kholein.</li>
+    <li>Sale dhoondein: list mein us par click karein, ya <b>Receipt #</b> mein receipt number likh kar <b>Open</b> dabayen. Kisi aur din ki sale ho to pehle <b>Day</b> badlein.</li>
+    <li>Har item ke saamne <b>Return</b> mein likhein ke kitne wapas aa rahe hain. Ya <b>Return all</b> dabayen.</li>
+    <li>Chahein to wajah likhein, maslan <i>kharab hai</i>.</li>
+    <li>Laal <b>Refund</b> button dabayen. Us par likha hota hai ke theek kitne paise wapas dene hain.</li>
+  </ol>
+  <figure><img src="img/return.jpg"><figcaption>Receipt #1 ke 2 Tokyo disposable mein se 1 wapas ho raha hai.</figcaption></figure>
+  <ul>
+    <li>Paise usi tareeqe se wapas jate hain jaise diye gaye the: cash sale ka cash mein, online sale ka online.</li>
+    <li>Agar sale par discount tha to refund insaaf se kam hota hai, taake customer ne jitna diya us se zyada wapas na jaye.</li>
+    <li>Wapas aaya maal khud stock mein jur jata hai.</li>
+    <li>Customer ke liye refund ki parchi print hoti hai.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>10. Din band karna</h2>
+  <p>Din ke akhir mein check karein ke galle mein cash theek hai.</p>
+  <ol>
+    <li><b>Sales &amp; returns</b> tab kholein. Daayen taraf <b>Day close</b> ka box hai.</li>
+    <li><b>Cash in drawer</b> dekhein. Yeh woh cash hai jo aaj ki sales se galle mein hona chahiye, cash refund nikaal kar.</li>
+    <li>Galla ginein. <b>Subah wala khula (opening float) nikaal dein</b>, yaani woh change jis se din shuru kiya tha.</li>
+    <li>Raqam <b>Cash counted</b> mein likhein.</li>
+    <li>App batayegi: <b>Drawer matches</b> (barabar hai), <b>Over by</b> (zyada hai) ya <b>Short by</b> (kam hai), aur kitna.</li>
+    <li>Record ke liye din ki parchi print karne ko <b>Print</b> dabayen.</li>
+  </ol>
+  <figure class="half"><img src="img/dayclose.jpg"><figcaption>Rs 8,000 gine, galla barabar hai.</figcaption></figure>
+  <p><b>Online</b> batata hai ke card, bank ya wallet se kitna aaya. Isay apne bank ya JazzCash/Easypaisa app se mila lein.</p>
+</section>
+
+<section>
+  <h2>11. Sales report</h2>
+  <ol>
+    <li>Upar daayen <b>Report</b> dabayen. Chhoti window khulegi.</li>
+    <li><b>From</b> (kab se) aur <b>To</b> (kab tak) tareekh chunein.</li>
+    <li><b>Save as Excel</b> ya <b>Save as PDF</b> dabayen.</li>
+  </ol>
+  <p>File computer ke <b>Desktop</b> par save hoti hai. Is mein un dinon mein bika har item hota hai. Wapas aaye item minus mein dikhte hain.</p>
+  <figure><img src="img/report.jpg"><figcaption>Report window.</figcaption></figure>
+</section>
+
+<section>
+  <h2>12. Printer aur backup</h2>
+  <figure><img src="img/settings.jpg"><figcaption>Settings tab.</figcaption></figure>
+  <h3>Receipt printer</h3>
+  <ol>
+    <li><b>Settings</b> kholein.</li>
+    <li><b>Receipt printer</b> mein list se 80mm receipt printer chunein.</li>
+    <li><b>Test print</b> dabayen. Ek chhoti parchi nikalni chahiye.</li>
+  </ol>
+  <h3>Backup (record mehfooz rakhta hai)</h3>
+  <p>Agar computer kharab ho jaye to backup se saare item aur sales naye computer par aa jate hain. Ek baar set karein:</p>
+  <ol>
+    <li>USB drive lagayen.</li>
+    <li><b>Choose backup folder</b> dabayen aur USB drive chunein.</li>
+    <li>Do baar <b>backup password</b> likhein aur Save dabayen. <b>Password kaghaz par likh kar ghar par rakhein.</b> Is ke baghair backup khul nahin sakta, aur yeh wapas nahin mil sakta.</li>
+  </ol>
+  <p>Uske baad app khuli ho to din mein taqreeban ek baar khud backup bana leti hai. Foran backup chahiye to kabhi bhi <b>Back up now</b> dabayen. USB drive lagi rehne dein.</p>
+  <p><b>Naye computer par le jana:</b> Vapebar install karein, <b>Settings</b> kholein, <b>Restore from backup</b> dabayen, backup file chunein aur password likhein.</p>
+</section>
+
+<section>
+  <h2>13. Aam masle</h2>
+  <table>
+    <tr><th>Kya nazar aa raha hai</th><th>Kya karein</th></tr>
+    <tr><td>Scan se kuch nahin hota</td><td>Dekhein scanner laga hai aur beep karta hai. Scanner seedha rakh kar dobara scan karein.</td></tr>
+    <tr><td>"No more stock of …"</td><td>App ke hisaab se koi nahin bacha. Shelf par hain to Stock mein Edit daba kar <b>In stock</b> theek karein.</td></tr>
+    <tr><td>Till par item halka (grey) hai</td><td>Stock khatam hai ya price nahin hai. Stock tab par theek karein.</td></tr>
+    <tr><td>"Another item already has this barcode"</td><td>Yeh dabba pehle se app mein hai. Dobara daalne ke bajaye Stock tab par dhoondein.</td></tr>
+    <tr><td>Receipt print nahin hui</td><td>Sale save hai. Kaghaz aur bijli check karein, phir <b>Reprint</b> dabayen. Phir bhi nahin? Settings mein Test print karein.</td></tr>
+    <tr><td>Ghalat item charge ho gaya</td><td>Us ka refund karein (hissa 9), phir sahi item bechein.</td></tr>
+    <tr><td>Bill par ghalat price</td><td>Bin ke nishan se item bill se hatayen. Stock tab par price theek karein, phir dobara scan karein.</td></tr>
+    <tr><td>Backup ka message laal hai</td><td>USB drive dobara lagayen, phir <b>Back up now</b> dabayen.</td></tr>
+  </table>
+  <h3>Keyboard shortcuts</h3>
+  <table>
+    <tr><td><span class="key">F12</span></td><td>Bill charge karein</td></tr>
+    <tr><td><span class="key">F2</span></td><td>Till par search box mein jayen</td></tr>
+    <tr><td><span class="key">Esc</span></td><td>Box save kiye baghair band karein</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
