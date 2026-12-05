@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Archivo, one variable file covering weights 400 to 700, latin subset.
+ *
+ * Bundled rather than fetched from a font CDN: this app has no network, and a
+ * face that has to be downloaded is a face that will be missing on the machine
+ * it actually runs on.
+ *
+ * Chosen for its figures. This screen is mostly a column of numbers, and
+ * Archivo's are on a common advance width, so a column of them lines up under
+ * `tabular-nums` the way a ruled ledger column should.
+ *
+ * Latin only. An item name typed in Urdu falls through to the system face,
+ * which draws the script properly; Archivo has no Arabic coverage.
+ */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/archivo-latin.woff2') format('woff2');
+}
+
+/*
+ * Jali lounge. The counter of a vape bar is lit low, so the till is dark: night-plum
+ * panels, haze text, and saffron reserved for actions and money. Jade says "done",
+ * pomegranate says "refund, low stock, or wrong". The one decoration is the jali
+ * (Mughal lattice) band behind the header; everything below it stays plain.
+ */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --muted: 272 32% 12%; /* night plum: the page */
+    --background: 271 30% 16%; /* smoke: panels */
+    --card: 271 30% 16%;
+    --popover: 271 30% 16%;
+    --foreground: 275 32% 93%; /* haze */
+    --card-foreground: 275 32% 93%;
+    --popover-foreground: 275 32% 93%;
+    --muted-foreground: 270 18% 66%;
+
+    --primary: 36 88% 59%; /* saffron */
+    --primary-foreground: 272 32% 12%;
+    --brand: 36 88% 59%;
+    --brand-foreground: 272 32% 12%;
+    --success: 165 50% 50%; /* jade */
+
+    --secondary: 271 29% 21%;
+    --secondary-foreground: 275 32% 93%;
+    --accent: 271 29% 21%;
+    --accent-foreground: 275 32% 93%;
+
+    --destructive: 347 75% 59%; /* pomegranate */
+    --destructive-foreground: 272 32% 12%;
+
+    --border: 270 28% 24%;
+    --input: 268 27% 30%;
+    --ring: 36 88% 59%;
+
+    --radius: 0.75rem;
+  }
+}
+
+/*
+ * The jali: an eight-point-star lattice, drawn once as a tile. Saffron at low strength
+ * over the night colour, fading out to the right so the header text stays readable.
+ */
+.jali {
+  background-color: hsl(var(--muted));
+  background-image:
+    linear-gradient(90deg, hsl(var(--muted) / 0.2), hsl(var(--muted) / 0.85) 55%, hsl(var(--muted))),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23F2A93B' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3Cpath d='M0 0l8 8M48 0l-8 8M0 48l8-8M48 48l-8-8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 3rem 3rem;
+}
+
+/* The wordmark breathes out a little haze. */
+.vapor {
+  text-shadow:
+    0 0 18px hsl(var(--foreground) / 0.35),
+    0 0 42px hsl(var(--primary) / 0.25);
+}
+
+/* The one button that ends a sale glows faintly, so the eye finds it from across the counter. */
+.charge {
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.6), 0 8px 28px -6px hsl(var(--primary) / 0.55);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Desktop app: text selection and the drag-region cursor are opt-in, not default. */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /*
+   * Everything is sized in rem, so this one line scales the whole till with the window:
+   * 16px at 1280 wide, 20px on a maximised 1920 screen, never past 24px.
+   */
+  html {
+    font-size: clamp(16px, calc(8px + 0.625vw), 24px);
+  }
+}
