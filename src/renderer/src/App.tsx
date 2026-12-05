@@ -1,5 +1,4 @@
 import * as React from 'react'
-import logo from '../../../build/icon.svg'
 import { Toaster, toast } from 'sonner'
 import type { Brand, Product } from '../../shared/types'
 import { BackupCard } from '@/components/BackupCard'
@@ -43,10 +42,7 @@ export default function App(): JSX.Element {
   return (
     <div className="min-h-full bg-muted">
       <header className="jali flex items-center justify-between gap-6 border-b border-brand/50 px-6 py-5">
-        <h1 className="vapor flex items-center gap-3 font-display text-3xl font-semibold tracking-tight">
-          <img src={logo} alt="" className="h-12 w-12" />
-          Vapebar
-        </h1>
+        <h1 className="vapor font-display text-3xl font-semibold tracking-tight">Vapebar</h1>
 
         <nav className="flex gap-1 rounded-full bg-background/80 p-1" aria-label="Sections">
           {TABS.map((t) => (

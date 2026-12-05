@@ -1,31 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <!--
-    Vapebar's mark: a pod device whose vapour rises in two curls that make a V, set
-    on the night-plum tile inside a jali star. Colours are the app's tokens from
-    src/renderer/src/index.css written out as literals (an icon has no stylesheet):
+    Vapebar's app icon: a plain pod vape on the app's night-plum tile.
+    Colours are the app's tokens written out (an icon has no stylesheet):
     night plum #1E1427, saffron #F2A93B, haze #EDE6F2.
     Run `npm run icon` after editing to regenerate build/icon.png.
   -->
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="62%" r="55%">
-      <stop offset="0" stop-color="#F2A93B" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
   <rect width="1024" height="1024" rx="228" fill="#1E1427"/>
-  <rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
-  <!-- jali star: two squares, one turned 45 degrees -->
-  <g fill="none" stroke="#F2A93B" stroke-opacity=".32" stroke-width="14" stroke-linejoin="round">
-    <rect x="232" y="232" width="560" height="560" rx="28"/>
-    <rect x="232" y="232" width="560" height="560" rx="28" transform="rotate(45 512 512)"/>
-  </g>
-  <!-- vapour: two wavy plumes rising from the mouthpiece, opening into a V -->
-  <g fill="none" stroke="#EDE6F2" stroke-linecap="round" stroke-width="40">
-    <path d="M498 524 C 470 480, 500 440, 462 400 S 400 360, 412 300 S 356 230, 318 214"/>
-    <path d="M526 524 C 554 480, 524 440, 562 400 S 624 360, 612 300 S 668 230, 706 214"/>
-  </g>
-  <!-- the device -->
-  <rect x="474" y="540" width="76" height="70" rx="24" fill="#F2A93B"/>
-  <rect x="418" y="596" width="188" height="300" rx="72" fill="#F2A93B"/>
-  <rect x="470" y="806" width="84" height="18" rx="9" fill="#1E1427"/>
+  <!-- mouthpiece -->
+  <path d="M462 140 h100 a26 26 0 0 1 26 28 l-14 132 h-124 l-14 -132 a26 26 0 0 1 26 -28 z" fill="#EDE6F2"/>
+  <!-- body -->
+  <rect x="372" y="280" width="280" height="610" rx="110" fill="#F2A93B"/>
+  <!-- liquid window -->
+  <rect x="452" y="360" width="120" height="200" rx="44" fill="#1E1427" fill-opacity=".35"/>
+  <!-- fire button -->
+  <rect x="462" y="700" width="100" height="28" rx="14" fill="#1E1427"/>
 </svg>
