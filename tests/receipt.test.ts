@@ -31,6 +31,7 @@ describe('buildReceiptHtml', () => {
     expect(buildReceiptHtml(sale, 700000)).toContain('Change')
     expect(buildReceiptHtml(sale, 100)).not.toContain('Change')
     expect(buildReceiptHtml({ ...sale, payment: 'online' }, 700000)).not.toContain('Change')
+    expect(buildReceiptHtml(sale, null)).toContain('Software by Qazi Absaar')
   })
 })
 

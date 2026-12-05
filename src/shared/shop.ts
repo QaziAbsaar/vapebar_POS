@@ -7,3 +7,6 @@ export const SHOP = {
   phone: '03xx-xxxxxxx',
   footer: 'Thank you! No refund on opened disposables.'
 }
+
+/** Who built the app. Shown under Settings and in small print at the foot of each receipt. */
+export const DEVELOPER = 'Qazi Absaar'

@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { DEVELOPER } from '../../shared/shop'
 import { Toaster, toast } from 'sonner'
 import type { Brand, Product } from '../../shared/types'
 import { BackupCard } from '@/components/BackupCard'
@@ -76,6 +77,9 @@ export default function App(): JSX.Element {
           <div className="flex flex-col gap-6">
             <PrinterCard />
             <BackupCard />
+            <p className="text-center text-sm text-muted-foreground">
+              Vapebar POS · Developed by <span className="font-medium text-foreground">{DEVELOPER}</span>
+            </p>
           </div>
         ) : null}
       </main>
